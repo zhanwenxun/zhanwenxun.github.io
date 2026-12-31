@@ -2,91 +2,64 @@
 layout: page
 permalink: /hobbies/index.html
 title: Beyond Research
+description: The provincial-level regions Wenxun Zhan has visited across China, and a little about his personality.
 ---
 
-<div class="hobbies-pinterest-container">
+# Beyond Research
 
-<div class="hobby-section" markdown="1">
+<section class="beyond-section" aria-labelledby="travel-heading">
+  <h2 id="travel-heading">Travel Across China</h2>
+  <p>I enjoy exploring different places and discovering new perspectives along the way.</p>
+  {% include travel-map.html %}
+</section>
 
-## Personal Photos
-
-<div class="third">
-  <div class="image-container">
-    <a href="/images/hobbies/dsm2.jpg" class="image-popup">
-      <img src="/images/hobbies/dsm2.jpg" alt="Siming's personal photo">
+{% assign photos = site.data.gallery | where_exp: "photo", "photo.image and photo.alt" %}
+{% if photos.size > 0 %}
+{% capture gallery %}
+{% for photo in photos %}
+  {% assign photo_file = site.static_files | where: "path", photo.image | first %}
+  {% if photo_file %}
+  {% assign thumbnail = site.static_files | where: "path", photo.thumbnail | first %}
+  {% assign thumbnail_path = thumbnail.path | default: photo.image %}
+  <figure class="image-container">
+    <a href="{{ photo.image | relative_url }}" class="image-popup">
+      <img src="{{ thumbnail_path | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
     </a>
-  </div>
-  <div class="image-container">
-    <a href="/images/hobbies/dsm3.jpg" class="image-popup">
-      <img src="/images/hobbies/dsm3.jpg" alt="Siming at the Forbidden City in Beijing">
-    </a>
-    <div class="image-caption">
-      <div class="caption-title">Forbidden City, Beijing</div>
+    {% if photo.caption or photo.location %}
+    <figcaption>
+      {% if photo.caption %}{{ photo.caption | escape }}{% endif %}
+      {% if photo.location %}<span class="photo-location">{{ photo.location | escape }}</span>{% endif %}
+    </figcaption>
+    {% endif %}
+  </figure>
+  {% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign gallery = gallery | strip %}
+{% if gallery != "" %}
+<section class="beyond-section" aria-labelledby="photos-heading">
+  <h2 id="photos-heading">Photo Gallery</h2>
+  <div class="photo-gallery">{{ gallery }}</div>
+</section>
+{% endif %}
+{% endif %}
+
+{% assign infj = site.data.travel.infj %}
+{% assign illustration = site.static_files | where: "path", infj.image | first %}
+<section class="beyond-section" aria-labelledby="personality-heading">
+  <h2 id="personality-heading">Personality</h2>
+  <div class="personality-card">
+    <div>
+      <strong>INFJ — Advocate</strong>
+      <p>My MBTI personality type is INFJ.</p>
+      <a href="{{ infj.reference_url | escape }}">INFJ profile on 16Personalities</a>
+    </div>
+    <div class="personality-art">
+      {% if illustration %}
+      <img src="{{ infj.image | relative_url }}" alt="{{ infj.alt | escape }}" loading="lazy">
+      {% else %}
+      <span class="personality-art__placeholder" aria-hidden="true">INFJ</span>
+      {% endif %}
     </div>
   </div>
-  <div class="image-container">
-    <a href="/images/hobbies/dsm4.jpg" class="image-popup">
-      <img src="/images/hobbies/dsm4.jpg" alt="Siming's personal photo">
-    </a>
-  </div>
-</div>
-
-</div>
-
-<div class="hobby-section cooking-section" markdown="1">
-
-## Possibly the World's Best Amateur Chef
-
-<div class="cooking-text-card">
-Every meal is an opportunity to create, taste, and share.
-</div>
-
-<div class="cooking-gallery">
-  <div class="cooking-featured">
-    <a href="/images/hobbies/Dish1.jpg" class="image-popup">
-      <img src="/images/hobbies/Dish1.jpg" alt="Siming's signature dish">
-    </a>
-  </div>
-  <div class="cooking-grid">
-    <div class="cooking-item">
-      <a href="/images/hobbies/Dish2.jpg" class="image-popup">
-        <img src="/images/hobbies/Dish2.jpg" alt="Homemade meal by Siming">
-      </a>
-    </div>
-    <div class="cooking-item">
-      <a href="/images/hobbies/Dish3.jpg" class="image-popup">
-        <img src="/images/hobbies/Dish3.jpg" alt="Culinary creation by Siming">
-      </a>
-    </div>
-  </div>
-</div>
-
-</div>
-
-<div class="hobby-section" markdown="1">
-
-## Passion for the Blues: My Guitar Journey
-
-Beyond academia and AI innovation, you'll find me lost in the soulful rhythms of the blues. For me, the guitar isn't just an instrument — it's a bridge between logic and emotion, a medium to channel life's raw, unfiltered energy. I've spent countless evenings with fingers dancing across the fretboard, honing the perfect bend or riff until my mom practically dragged me out for dinner. To me, blues is more than music; it's a storytelling language where every note carries joy, struggle, and resilience.
-
-My musical heroes are legends who pioneered the genre: <span class="artist-name">B.B. King</span>'s soulful improvisation, <span class="artist-name">Eric Clapton</span>'s blues-rock mastery, and <span class="artist-name">John Mayer</span>'s modern reinvention. Their influence resonates in my playing—whether I'm jamming the blues' foundational 12-bar shuffle or experimenting with ambient textures.
-
-<div class="hobby-quote">
-"Life isn't just about hitting the right notes in code; it's about finding harmony between mind and soul."
-</div>
-
-</div>
-
-<div class="hobby-section guitar-showcase" markdown="1">
-
-<p class="guitar-tagline">My guitar, my life. My guitar, my wife :)</p>
-
-<div class="guitar-image-container">
-  <a href="/images/hobbies/guitar.jpg" class="image-popup">
-    <img src="/images/hobbies/guitar.jpg" alt="Martin OM28 acoustic guitar and Fender American Professional II">
-  </a>
-</div>
-
-</div>
-
-</div><!-- End hobbies-pinterest-container -->
+</section>

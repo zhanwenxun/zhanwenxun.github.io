@@ -1,0 +1,32 @@
+# Use the six-digit provincial-level administrative code to match approved geometry.
+visited:
+  - { code: "630000", name: Qinghai }
+  - { code: "120000", name: Tianjin }
+  - { code: "110000", name: Beijing }
+  - { code: "350000", name: Fujian }
+  - { code: "370000", name: Shandong }
+  - { code: "320000", name: Jiangsu }
+  - { code: "330000", name: Zhejiang }
+  - { code: "360000", name: Jiangxi }
+  - { code: "450000", name: Guangxi }
+  - { code: "620000", name: Gansu }
+  - { code: "440000", name: Guangdong }
+  - { code: "500000", name: Chongqing }
+  - { code: "410000", name: Henan }
+  - { code: "420000", name: Hubei }
+  - { code: "430000", name: Hunan }
+  - { code: "530000", name: Yunnan }
+  - { code: "310000", name: Shanghai }
+  - { code: "150000", name: Inner Mongolia }
+  - { code: "810000", name: Hong Kong }
+
+map:
+  data: /_preview/maps/tianditu-china-provinces.geojson
+  source_url: https://geojson.cn/data/atlas/tiandi
+  attribution: Tianditu boundary data via GeoJSON.cn (v1.0.0)
+
+infj:
+  image: /images/logo/INFJ.png
+  alt: INFJ Advocate illustration
+  attribution: User-supplied illustration
+  reference_url: https://www.16personalities.com/infj-personality

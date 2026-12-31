@@ -1,0 +1,35 @@
+{% capture contact_class %}{% case include.variant %}{% when 'header' %}header-social__link{% when 'mobile' %}mobile-contact-item{% else %}profile-link{% endcase %}{% endcapture %}
+{% assign contact_order = "email,github,scholar,linkedin,orcid,cv" | split: "," %}
+{% for key in contact_order %}
+  {% assign address = site.owner[key] %}
+  {% case key %}
+    {% when 'email' %}{% assign label = "Email" %}{% assign address = address | prepend: "mailto:" %}
+    {% when 'github' %}{% assign label = "GitHub" %}
+    {% when 'scholar' %}{% assign label = "Google Scholar" %}
+    {% when 'linkedin' %}{% assign label = "LinkedIn" %}
+    {% when 'orcid' %}{% assign label = "ORCID" %}
+    {% when 'cv' %}{% assign label = "Download CV" %}
+  {% endcase %}
+  {% if key == 'cv' %}
+    {% assign cv_file = site.static_files | where: "path", address | first %}
+    {% unless cv_file %}{% continue %}{% endunless %}
+    {% assign address = address | relative_url %}
+  {% endif %}
+  {% if site.owner[key] %}
+  <a class="{{ contact_class }}" href="{{ address | escape }}"{% if key == 'cv' %} download{% endif %}{% if include.variant == 'header' %} title="{{ label }}"{% endif %}>
+    {% if include.variant == 'header' %}
+      <span class="sr-only">{{ label }}</span>
+      {% case key %}
+        {% when 'email' %}<i class="icon-mail" aria-hidden="true"></i>
+        {% when 'github' %}<i class="icon-github" aria-hidden="true"></i>
+        {% when 'linkedin' %}<i class="icon-linkedin" aria-hidden="true"></i>
+        {% when 'scholar' %}<span class="contact-mark" aria-hidden="true">GS</span>
+        {% when 'orcid' %}<span class="contact-mark" aria-hidden="true">iD</span>
+        {% when 'cv' %}<span class="contact-mark" aria-hidden="true">CV</span>
+      {% endcase %}
+    {% else %}
+      <span>{{ label }}</span>
+    {% endif %}
+  </a>
+  {% endif %}
+{% endfor %}

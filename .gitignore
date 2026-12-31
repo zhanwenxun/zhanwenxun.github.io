@@ -3,9 +3,14 @@ _site/
 .jekyll-cache/
 .sass-cache/
 
+# Original photos and map geometry for local preview
+images/travel/
+images/头像.jpg
+/_preview/
+
 # Bundler
 .bundle/
-vendor/
+/vendor/
 
 # macOS
 .DS_Store

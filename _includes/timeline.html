@@ -1,0 +1,16 @@
+<div class="timeline">
+  <div class="timeline-progress" aria-hidden="true"></div>
+  {% for entry in include.entries %}
+  <div class="timeline-item{% if entry.current %} timeline-item--current{% endif %}" data-reveal>
+    <div class="timeline-dot" aria-hidden="true"></div>
+    <div class="timeline-card">
+      <div class="timeline-header">
+        <div class="timeline-role">{{ entry.role | escape }}</div>
+        <span class="timeline-time">{{ entry.period | escape }}</span>
+      </div>
+      <div class="timeline-company">{{ entry.organization | escape }}</div>
+      {% if entry.description %}<div class="timeline-details">{{ entry.description | escape }}</div>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

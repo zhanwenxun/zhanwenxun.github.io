@@ -1,0 +1,20 @@
+<div class="publications-grid publications-grid--text">
+  {% for paper in site.data.publications %}
+  <div class="publication-card" data-reveal>
+    <div class="publication-info">
+      <h3 class="publication-title"><a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a></h3>
+      <div class="publication-authors">
+        {% for author in paper.authors %}{% if author == site.owner.name %}<strong class="author-highlight">{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}
+      </div>
+      <div class="publication-conference">
+        <span class="pub-venue"><em>{{ paper.journal | escape }}</em>, {{ paper.year }}, Volume {{ paper.volume }}, Issue {{ paper.issue }}, Article {{ paper.article }}.</span>
+      </div>
+      <div class="publication-details">
+        <time datetime="{{ paper.published }}">{{ paper.published | date: "%B %-d, %Y" }}</time>
+        <a href="{{ paper.url | escape }}">Paper</a>
+        <a href="https://doi.org/{{ paper.doi | escape }}">DOI {{ paper.doi | escape }}</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>

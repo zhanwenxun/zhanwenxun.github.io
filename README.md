@@ -1,115 +1,48 @@
-<div align="center">
+# Wenxun Zhan’s personal website
 
-<a href="https://larrysimingdeng.github.io">
-  <img src=".github/assets/banner.svg" alt="Siming Deng, personal academic website" width="100%">
-</a>
+This Jekyll site contains a research profile, publications, and a Beyond Research page for Wenxun Zhan (占文勋). [Personal website](https://zhanwenxun.github.io/).
 
-<a href="https://larrysimingdeng.github.io"><img alt="Live site" src="https://img.shields.io/badge/Live-larrysimingdeng.github.io-011F5B?style=flat-square&logo=githubpages&logoColor=white"></a>
-<img alt="Jekyll" src="https://img.shields.io/badge/Jekyll-4.2-990000?style=flat-square&logo=jekyll&logoColor=white">
-<img alt="Ruby" src="https://img.shields.io/badge/Ruby-3.3-011F5B?style=flat-square&logo=ruby&logoColor=white">
-<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-990000?style=flat-square"></a>
-
-</div>
-
-## Overview
-
-This repository contains the source of [larrysimingdeng.github.io](https://larrysimingdeng.github.io), the personal website of **Siming Deng (Larry Deng)**, graduate student at the [Department of Electrical and Systems Engineering](https://www.ese.upenn.edu/), [Penn Engineering](https://www.seas.upenn.edu/), University of Pennsylvania. His work sits at the intersection of AI agents, AI infrastructure, ML systems, and statistics.
-
-| Page | Route | Content |
-|---|---|---|
-| About Me | `/` | Bio and research focus, news grid, work-experience timeline |
-| Publications | `/publications/` | Peer-reviewed papers with covers and links |
-| Beyond Research | `/hobbies/` | Life outside the lab |
-
-## Preview
-
-<table>
-  <tr>
-    <td width="50%"><img src=".github/assets/preview-light.png" alt="Homepage in light mode"></td>
-    <td width="50%"><img src=".github/assets/preview-dark.png" alt="Homepage in dark mode"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Light</sub></td>
-    <td align="center"><sub>Dark</sub></td>
-  </tr>
-</table>
-
-## Design
-
-- **UPenn-style header.** Two-tier sticky header with a frosted-glass blur and an oversized Penn wordmark.
-- **Dark mode.** Follows your system theme automatically. A manual toggle is remembered across visits, until you change your system theme — then the site tracks the OS again.
-- **Living timeline.** Entries light up as they scroll into view; the current role carries a Penn-red pulse.
-- **Scroll-reveal cards.** News and publication cards fade in as they enter the viewport.
-- **Deliberate typography.** System sans for display, PT Serif for long-form reading.
-- **Mobile-tuned.** Responsive layout with a compact fixed header and touch-friendly cards.
-- **No frameworks.** Plain HTML, CSS and JavaScript on top of Jekyll.
-
-The site uses the official Penn palette: Penn Blue for structure (headings, links, the timeline) and Penn Red as a scarce accent (the heading underline, the current-role pulse). Dark mode swaps in lighter tints of both to preserve contrast.
-
-<img src=".github/assets/palette.svg" alt="Palette: Penn Blue #011F5B, Penn Red #990000, Sky Blue #6EA8FF, Signal Red #E5484D" width="100%">
-
-## Deployment
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/pipeline-dark.svg">
-  <img src=".github/assets/pipeline-light.svg" alt="Pipeline: content written in Markdown, built by Jekyll, deployed by GitHub Pages, served to the visitor" width="100%">
-</picture>
-
-Edit Markdown, push to `main`, and GitHub Pages rebuilds and publishes the site, usually within a minute.
+| Page | Route |
+| --- | --- |
+| About Me | `/` |
+| Publications | `/publications/` |
+| Beyond Research | `/hobbies/` |
 
 ## Local development
 
-Requires Ruby 3.3 (see `.ruby-version`) and Bundler.
+Use Ruby and Bundler. On Windows, RubyInstaller with DevKit can build the native gems. The current Windows preview was tested with Ruby 3.4.
 
-```bash
-git clone https://github.com/LarrySimingDeng/larrysimingdeng.github.io.git
-cd larrysimingdeng.github.io
-
+```sh
 bundle install
+bundle exec jekyll build
 bundle exec jekyll serve --livereload
-# http://127.0.0.1:4000
 ```
 
-> [!TIP]
-> Comment out the `url:` field in `_config.yml` while previewing locally so absolute URLs resolve to `localhost` instead of production.
+Open [http://localhost:4000/](http://localhost:4000/).
 
-## Project structure
+## Update content
 
+- Update the public profile, avatar, university logo and links in `_config.yml`. Set `og_image` when a suitable share image is available.
+- Edit `_data/academic.yml` for interests, education, experience and honors. Edit `_data/publications.yml` once to update both publications lists.
+- Add news entries to `_data/news.yml` with a quoted ISO date and text. Put title, description and optional link in `_data/research_projects.yml` for each public project. Empty lists hide those sections.
+- Add web copies of personal and travel photos to `_data/gallery.yml` with a site-relative `image` path, `alt`, and an optional `thumbnail`, `caption` or `location`. The web copies strip metadata. The originals in `images/travel/` and `images/头像.jpg` are kept locally and excluded from the generated site and Git.
+- Manage the supplied personality illustration through `infj.image` and `infj.attribution` in `_data/travel.yml`.
+- Replace `assets/cv/Wenxun_Zhan_CV_Public.pdf` with a reviewed public PDF when details change. Keep the private CV outside the site.
+
+## Travel map
+
+Use the explicit local config to preview the ECharts map:
+
+```sh
+bundle exec jekyll serve --config "_config.yml,_config.local.yml" --port 4002
 ```
-.
-├── _config.yml        # site title, owner info, top navigation
-├── _includes/         # head, footer and shared partials
-├── _layouts/          # page template, theme toggle, timeline logic
-├── assets/
-│   ├── css/main.css   # palette, header, timeline, dark mode styles
-│   └── js/            # interactions and vendor scripts
-├── images/            # photos, logos, paper thumbnails
-├── index.md           # About Me: bio, news, experience timeline
-├── publications.md    # publication cards
-└── hobbies.md         # Beyond Research
-```
 
-## Customization
+Open [Beyond Research](http://localhost:4002/hobbies/). The visited codes are in `_data/travel.yml` and the English names are in `_data/travel_regions.yml`. The preview reads `_preview/maps/tianditu-china-provinces.geojson`. This local-only file was converted from the upstream [Tianditu v1.0.0 national TopoJSON](https://geojson.cn/api/data/atlas/tiandi/100000.topo.json) without dropping features or simplifying their boundaries. It contains 34 provincial-level regions and 8 line features. The preview viewport focuses on the provincial overview. The local GeoJSON retains the full extent. The page and map use static files and run without a map API key or service.
 
-Everything personal sits in a handful of files:
+The [GeoJSON.cn data page](https://geojson.cn/data/atlas/tiandi) offers free access to the national and provincial data. Its [site notice](https://geojson.cn/about) limits the collected data to learning and research. The [separately described original data package](https://geojson.cn/data/file/Tiandi_China) lists GS(2024) 0650, which has not been verified as an approval for this ECharts rendering. The [national standard map service](https://bzdt.ch.mnr.gov.cn/) requires the approval number for direct use and review before public use of an edited map. Obtain permission to republish the selected dataset and clear applicable review for the rendered, colored map before enabling it publicly. The default build shows the English list and excludes the geometry.
 
-| What | Where |
-|---|---|
-| Name, avatar, email, social links | `_config.yml`, `owner:` section |
-| Top navigation | `_config.yml`, `links:` section |
-| Bio, news, experience timeline | `index.md` |
-| Publications | `publications.md` |
-| Photos and thumbnails | `images/` |
-| Colors, typography, animations | `assets/css/main.css` |
+The local map bundle uses Apache ECharts 6.1.0 with MapChart, TooltipComponent and SVGRenderer. Its notices are in `assets/js/vendor/echarts/`.
 
-### Analytics
+## License and credits
 
-GoatCounter is configured under `goatcounter:` in `_config.yml`. The tracker loads only when the visitor's hostname exactly matches `goatcounter.hostname`; changing `url:` alone does not enable tracking on a fork or preview domain. Remove the `goatcounter:` section to disable analytics.
-
-When forking, set **both** `endpoint` and `hostname` to your own GoatCounter site and production hostname. Never keep the original endpoint while changing the hostname.
-
-If older forks already send traffic to your endpoint, create a new site in GoatCounter's **Settings → Sites**, then update `endpoint` here and deploy. Keep the old site for historical reference: this guard cannot update existing forks. GoatCounter [does not store the pageview's domain by default](https://www.goatcounter.com/help/domains), so historical visits sharing the same path cannot be accurately separated by domain.
-
-## License
-
-Code is released under the [MIT License](LICENSE). Site content (text, photos and publication material) © Siming Deng.
+See [LICENSE](LICENSE) for the original MIT code notice. The design is based on [Siming Deng’s site template](https://github.com/LarrySimingDeng/larrysimingdeng.github.io) and [Minimal Mistakes](https://mademistakes.com/). Third-party assets retain their own notices where applicable.

@@ -1,83 +1,69 @@
 <meta charset="utf-8">
-<title>{% if page.title %}{{ page.title }} &#8211; {% endif %}{{ site.title }}</title>
-{% if page.description %}<meta name="description" content="{{ page.description }}">{% endif %}
-{% if page.tags %}<meta name="keywords" content="{{ page.tags | join: ', ' }}">{% endif %}
-<!-- Twitter Card and Open Graph social-share meta -->
-{% if page.image.thumb %}{% assign social_image = page.image.thumb %}{% elsif site.og_image %}{% assign social_image = site.og_image %}{% else %}{% assign social_image = 'default-thumb.png' %}{% endif %}
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{% if page.title %}{{ page.title }} &#8211; {% endif %}{{ site.title }}">
-<meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ page.content | strip_html | strip_newlines | truncate: 120 }}{% endif %}">
-{% if site.owner.twitter %}<meta name="twitter:creator" content="@{{ site.owner.twitter }}">{% endif %}
-<meta name="twitter:image" content="{{ site.url }}/images/{{ social_image }}">
+{% capture page_title %}{% if page.title %}{{ page.title }} – {% endif %}{{ site.title }}{% endcapture %}
+{% assign page_description = page.description | default: site.description %}
+{% assign canonical_path = page.url | remove: 'index.html' %}
+{% assign social_image = page.image.thumb | default: site.og_image %}
+{% assign social_image_file = site.static_files | where: "path", social_image | first %}
+<title>{{ page_title | escape }}</title>
+<meta name="description" content="{{ page_description | escape }}">
+<meta name="author" content="{{ site.title | escape }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="{{ canonical_path | absolute_url }}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{{ site.url }}/images/{{ social_image }}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ site.title }}">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="{% if page.title %}{{ page.title }} &#8211; {% endif %}{{ site.title }}">
-<meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ page.content | strip_html | strip_newlines | truncate: 120 }}{% endif %}">
-<meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ page_description | escape }}">
+<meta property="og:url" content="{{ canonical_path | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta name="twitter:card" content="{% if social_image_file %}summary_large_image{% else %}summary{% endif %}">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ page_description | escape }}">
+{% if social_image_file %}
+<meta property="og:image" content="{{ social_image | absolute_url }}">
+<meta property="og:image:alt" content="{{ page.image.alt | default: site.title | escape }}">
+<meta name="twitter:image" content="{{ social_image | absolute_url }}">
+{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.owner.name | jsonify }},
+  "alternateName": {{ site.owner.chinese_name | jsonify }},
+  "jobTitle": {{ site.owner.position | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "email": {{ site.owner.email | jsonify }},
+  "affiliation": {
+    "@type": "EducationalOrganization",
+    "name": {{ site.owner.university | jsonify }},
+    "department": { "@type": "Organization", "name": {{ site.owner.school | jsonify }} }
+  },
+  "sameAs": [
+    {{ site.owner.github | jsonify }},
+    {{ site.owner.scholar | jsonify }},
+    {{ site.owner.linkedin | jsonify }},
+    {{ site.owner.orcid | jsonify }}
+  ]
+}
+</script>
 
-{% if site.google_verify %}<!-- Webmaster Tools verfication -->
-<meta name="google-site-verification" content="{{ site.google_verify }}">{% endif %}
-{% if site.bing_verify %}<meta name="msvalidate.01" content="{{ site.bing_verify }}">{% endif %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=PT+Serif:400,700,400italic">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Inter:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;display=swap">
 
-{% capture canonical %}{{ site.url }}{% if site.permalink contains '.html' %}{{ page.url }}{% else %}{{ page.url | remove:'index.html' | strip_slash }}{% endif %}{% endcapture %}
-<link rel="canonical" href="{{ canonical }}">
-{% if site.owner.google_plus %}<link rel="author" href="{{ site.owner.google_plus }}?rel=author">{% endif %}
-
-
-<!-- http://t.co/dKP3o1e -->
-<meta name="HandheldFriendly" content="True">
-<meta name="MobileOptimized" content="320">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-<!-- Google Webfonts -->
-<link href='https://fonts.googleapis.com/css?family=PT+Serif:400,700,400italic' rel='stylesheet' type='text/css'>
-<link href='https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap' rel='stylesheet'>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous" />
-
-<!-- Theme: applied before stylesheets to prevent FOUC.
-     Follows the OS theme by default. A manual toggle choice is remembered
-     across refreshes, but only while the OS theme is still what it was when
-     the choice was made — once you change your computer's theme, the site
-     follows the OS again. -->
+<!-- Apply the theme before painting, so navigation and reloads preserve it. -->
 <script>
 (function() {
   try {
-    var os = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-    var theme = os;
-    var raw = localStorage.getItem('theme');
-    if (raw) {
-      var saved = null;
-      try { saved = JSON.parse(raw); } catch (e) {}
-      // Honor the manual choice only if the OS hasn't changed since it was made.
-      if (saved && saved.choice && saved.os === os) {
-        theme = saved.choice;
-      } else {
-        localStorage.removeItem('theme'); // stale override (OS changed) or old format
-      }
+    var darkSystem = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var system = darkSystem ? 'dark' : 'light';
+    var theme = system;
+    var saved = JSON.parse(localStorage.getItem('theme'));
+    if (saved && saved.os === system && (saved.choice === 'dark' || saved.choice === 'light')) {
+      theme = saved.choice;
     }
     document.documentElement.setAttribute('data-theme', theme);
   } catch (e) {}
 })();
 </script>
-
-<!-- For all browsers -->
-<link rel="stylesheet" href="/assets/css/main.css">
-
-<!--[if (lt IE 9) & (!IEMobile)]>
-<link rel="stylesheet" href="/assets/css/ie.css">
-<![endif]-->
-
-<meta http-equiv="cleartype" content="on">
-
-<!-- Load Modernizr -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js" integrity="sha512-3n19xznO0ubPpSwYCRRBgHh63DrV+bdZfHK52b1esvId4GsfwStQNPJFjeQos2h3JwCmZl0/LgLxSKMAI55hgw==" crossorigin="anonymous"></script>
-
-<link rel="icon" type="image/png" href="{{ site.url }}/images/fav.png">
-<link rel="apple-touch-icon" href="{{ site.url }}/images/fav.png">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<script src="{{ '/assets/js/vendor/modernizr-2.6.2.custom.min.js' | relative_url }}"></script>
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/icons/wz.svg' | relative_url }}">

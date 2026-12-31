@@ -1,0 +1,38 @@
+interests:
+  - Deep Neural Network Testing
+  - Test Case Selection and Prioritization
+  - Metamorphic Testing
+
+education:
+  - organization: Jiangxi University of Finance and Economics, China
+    role: Ph.D. in Computer Science and Technology
+    period: Sep. 2024 – Present
+    current: true
+  - organization: Hong Kong Baptist University, Hong Kong
+    role: M.Sc. in Data Analytics and Artificial Intelligence
+    period: Sep. 2021 – Nov. 2022
+  - organization: Nanchang Hangkong University, China
+    role: B.Eng. in Software Engineering
+    period: Sep. 2016 – Jun. 2020
+
+experience:
+  - organization: Jiangxi Vocational and Technical College of Communications
+    role: Full-time Instructor, School of Information Engineering
+    period: Sep. 2023 – Jul. 2024
+    description: Taught courses related to artificial intelligence and intelligent transportation.
+  - organization: Meiqi Jiacheng Network Technology Co., Ltd.
+    role: Data Analyst
+    period: May 2023 – Aug. 2023
+    description: Analyzed user behavior and revenue using BigQuery and SQL, and supported event tracking and dashboard development.
+  - organization: Ruitian Xinshi Data Technology Co., Ltd.
+    role: Data Analyst
+    period: Aug. 2022 – May 2023
+    description: Supported the deployment and testing of banking credit decision systems and analyzed loan data and risks using SQL and SAS.
+
+honors:
+  - title: Distinction Award
+    institution: Hong Kong Baptist University
+    period: "2022"
+  - title: First-Class Scholarships
+    institution: Nanchang Hangkong University
+    period: 2018–2020

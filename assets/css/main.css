@@ -2843,7 +2843,7 @@ img.mfp-img {
 
 .timeline-time {
   font-size: 0.85rem;
-  color: #9a9ab5;
+  color: #555568;
   font-family: "Courier New", monospace;
   white-space: nowrap;
   flex-shrink: 0;
@@ -4267,14 +4267,6 @@ body,
   background: transparent;
 }
 
-/* Swap to the reverse (white) Penn lockup in dark mode */
-[data-theme="dark"] .logo--light {
-  display: none;
-}
-[data-theme="dark"] .logo--dark {
-  display: block;
-}
-
 [data-theme="dark"] .header-nav a {
   color: #e8e8ec;
 }
@@ -4340,7 +4332,7 @@ body,
 }
 
 [data-theme="dark"] .timeline-time {
-  color: #8c8c9a;
+  color: #c3c5d2;
 }
 
 [data-theme="dark"] .timeline-details {
@@ -5088,41 +5080,6 @@ hr {
   }
 }
 
-/* --- SGLang repo badge: inline clickable logo in Research Interests ---
-   Brand-coloured emblem (official logo_square.svg), so it reads on both
-   light and dark themes without a theme-specific override. */
-.sgl-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  vertical-align: -0.32em;          /* ride the text baseline next to "SGLang" */
-  margin-left: 0.3em;
-  line-height: 0;
-  /* Kill the Penn-blue prose-link underline inherited from `.article-wrap li > a`
-     (higher specificity than a bare `.sgl-badge`, hence !important) — it rendered
-     as a grey edge under the icon. The text link keeps its underline; this is icon-only. */
-  border: 0 !important;
-  border-radius: 7px;
-  transition: transform 0.18s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.sgl-badge img {
-  height: 1.4em;
-  width: auto;
-  display: block;
-}
-/* Clean lift on hover — no blurred drop-shadow (its halo read as a stray
-   panel behind the emblem), and keep the `li > a:hover` underline off. */
-.sgl-badge:hover,
-.sgl-badge:focus-visible {
-  border: 0 !important;
-  transform: translateY(-1px) scale(1.12);
-}
-.sgl-badge:focus-visible {
-  outline: 2px solid #d55816;
-  outline-offset: 3px;
-}
-
 /* --- Reduced motion --- */
 @media (prefers-reduced-motion: reduce) {
   .milestone-gallery .mtile--link,
@@ -5136,11 +5093,423 @@ hr {
   .milestone-gallery .mtile--link:hover > img {
     transform: none;
   }
-  .sgl-badge {
-    transition: none;
+}
+
+/* Profile, text-only publications and Beyond Research */
+:root {
+  --profile-surface: #f8fafd;
+  --profile-line: #dce4f0;
+  --profile-ink: #011f5b;
+  --university-red: #da3235;
+  --profile-muted: #46566e;
+  --travel-visited: #95c9ef;
+  --travel-unvisited: #d9dfe5;
+  --travel-visited-hover: #74b6e7;
+  --travel-unvisited-hover: #bbc6d2;
+  --travel-stroke: #718093;
+  --travel-boundary: #46566e;
+}
+
+[data-theme="dark"] {
+  --profile-surface: #161f2e;
+  --profile-line: #36435a;
+  --profile-ink: #d8e8ff;
+  --university-red: #f77e80;
+  --profile-muted: #c0cbdc;
+  --travel-visited: #5289b5;
+  --travel-unvisited: #414c5d;
+  --travel-visited-hover: #70abd5;
+  --travel-unvisited-hover: #65748c;
+  --travel-stroke: #97a4b7;
+  --travel-boundary: #c0cbdc;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  background: #0c0c10;
+}
+
+.header-top .header-logo {
+  gap: 0.62rem;
+  min-height: 64px;
+  color: var(--university-red);
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.header-top .header-logo__image {
+  flex: none;
+  display: block;
+  width: 46px;
+  height: 46px;
+  margin: 0;
+  padding: 2px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.header-social__link .contact-mark {
+  font: 700 0.67em/1 "Inter", system-ui, sans-serif;
+}
+
+.header-social__link .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.profile-avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 50%;
+  margin: 0;
+  object-fit: cover;
+}
+
+.profile-avatar--initials {
+  display: grid;
+  place-items: center;
+  background: var(--profile-line);
+  color: var(--profile-ink);
+  font: 700 0.45em/1 "Inter", system-ui, sans-serif;
+}
+
+.header-avatar .profile-avatar--initials {
+  font-size: 0.87rem;
+}
+
+.mobile-avatar-wrapper .profile-avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.mobile-avatar-wrapper .profile-avatar--initials {
+  display: grid;
+  font-size: 0.72rem;
+}
+
+.mobile-avatar-wrapper .mobile-avatar-btn:focus-visible {
+  outline: 2px solid var(--profile-ink);
+  outline-offset: 3px;
+}
+
+.profile-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  margin: 0 0 1.5rem;
+  padding: 1.15rem;
+  border: 1px solid var(--profile-line);
+  border-radius: 12px;
+  background: var(--profile-surface);
+}
+
+.profile-card .profile-card__avatar {
+  width: 84px;
+  height: 84px;
+  flex: 0 0 auto;
+  font-size: 1.3rem;
+  border-radius: 10px;
+}
+
+.profile-card__body {
+  min-width: 0;
+  color: var(--profile-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.profile-card__name {
+  color: var(--profile-ink);
+  font: 700 1.48rem/1.2 "EB Garamond", Georgia, serif;
+}
+
+.profile-card__location {
+  margin-top: 0.3rem;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin-top: 0.65rem;
+}
+
+.profile-links a {
+  font-weight: 600;
+}
+
+.article-wrap .publications-grid--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.article-wrap #education {
+  margin-top: clamp(1.75rem, 4vw, 2.65rem);
+}
+
+.site-credit {
+  margin: 0;
+  text-align: center;
+}
+
+.article-wrap .publication-title {
+  margin: 0 0 0.55em;
+  font-size: clamp(1.05rem, 2.6vw, 1.28rem);
+}
+
+.publication-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.timeline-header .timeline-role {
+  margin-right: auto;
+}
+
+.timeline-card .timeline-company {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.timeline-card .timeline-details {
+  margin-bottom: 0;
+}
+
+.article-wrap .timeline {
+  --timeline-indent: 2.25rem;
+  padding-left: var(--timeline-indent);
+  padding-right: 0;
+}
+
+.timeline .timeline-dot {
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--profile-ink);
+  background: var(--profile-surface);
+  box-sizing: border-box;
+  left: calc(2.5px - var(--timeline-indent));
+  top: 24px;
+}
+
+.timeline .timeline-dot::before {
+  content: none;
+}
+
+.timeline .timeline-progress, .timeline::before {
+  left: 10px;
+}
+
+/* Text remains available without JavaScript; effects are added by the observer. */
+[data-reveal]:not(.awaiting-reveal) {
+  opacity: 1;
+  transform: none;
+}
+
+.beyond-section {
+  margin: 1.8rem 0 2.6rem;
+}
+
+.article-wrap .travel-regions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-wrap .travel-regions li {
+  list-style: none;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--profile-line);
+  border-radius: 6px;
+  background: var(--profile-surface);
+  color: var(--profile-ink);
+}
+
+.travel-map {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--profile-line);
+  border-radius: 12px;
+  background: var(--profile-surface);
+}
+
+.travel-map[hidden] {
+  display: none;
+}
+
+.travel-map__graphic {
+  width: 100%;
+  min-height: 230px;
+  max-height: 525px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.travel-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 0.8rem;
+}
+
+.travel-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.travel-swatch {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid var(--travel-stroke);
+  border-radius: 3px;
+  background: var(--travel-unvisited);
+}
+
+.travel-swatch--visited {
+  background: var(--travel-visited);
+}
+
+.travel-map__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.travel-map__controls label {
+  color: var(--profile-ink);
+}
+
+.travel-map__controls select {
+  max-width: 100%;
+  padding: 0.3em 0.55em;
+  border: 1px solid var(--travel-stroke);
+  border-radius: 6px;
+  color: var(--profile-ink);
+  background: var(--profile-surface);
+}
+
+.travel-map__status {
+  color: var(--profile-muted);
+  font-size: 0.87rem;
+}
+
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.8rem;
+}
+
+.photo-gallery figure {
+  margin: 0;
+}
+
+.photo-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.photo-location {
+  display: block;
+  color: var(--profile-muted);
+}
+
+.personality-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--profile-line);
+  border-radius: 12px;
+  background: var(--profile-surface);
+}
+
+.personality-card p {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.personality-card a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.personality-art {
+  width: 7.5rem;
+}
+
+.personality-art img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 9px;
+}
+
+.personality-art__placeholder {
+  display: grid;
+  min-height: 4.7rem;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--profile-line);
+  color: var(--profile-muted);
+  font: 700 1.1rem/1.2 "Inter", system-ui, sans-serif;
+}
+
+@media (max-width: 768px) {
+  .header-top .header-logo {
+    min-height: 51px;
+    text-align: right;
   }
-  .sgl-badge:hover,
-  .sgl-badge:focus-visible {
+
+  .header-top .header-logo__image {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-top .header-logo {
+    min-height: 43px;
+  }
+
+  .profile-card {
+    gap: 0.8rem;
+    padding: 0.8rem;
+  }
+
+  .profile-card .profile-card__avatar {
+    width: 46px;
+    height: 46px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].awaiting-reveal {
+    opacity: 1;
     transform: none;
+    transition: none;
   }
 }

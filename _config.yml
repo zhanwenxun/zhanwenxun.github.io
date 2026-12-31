@@ -1,30 +1,28 @@
-title: Siming Deng
-# Comment out url when working locally to resolve base urls correctly
-url: https://larrysimingdeng.github.io
+title: Wenxun Zhan (占文勋)
+description: Personal website of Wenxun Zhan, a Ph.D. student researching deep neural network testing at Jiangxi University of Finance and Economics.
+url: https://zhanwenxun.github.io
+baseurl: ""
+lang: en
+repository: zhanwenxun/zhanwenxun.github.io
 
-# Keep this hostname separate from url so forks do not inherit live tracking.
-# When reusing this site, change BOTH values to your own GoatCounter site/domain.
-goatcounter:
-  endpoint: https://larrysimingdeng-clean.goatcounter.com/count
-  hostname: larrysimingdeng.github.io
-
-# Default social-share preview image (Open Graph / Twitter card). Lives in /images/.
-og_image: og-cover.jpg
-
-# Owner/author information
 owner:
-  name: Siming Deng
-  avatar: avatar.jpg
-  email: siming_deng_stat@163.com
-  github: LarrySimingDeng
-  linkedin: larry-deng-317b92360
-  scholar: https://scholar.google.com/citations?hl=en&user=aKyLtgsAAAAJ
-  researchgate: https://www.researchgate.net/profile/Siming-Deng-3
+  name: Wenxun Zhan
+  chinese_name: 占文勋
+  initials: WZ
+  position: Ph.D. Student
+  discipline: Computer Science and Technology
+  school: School of Computer and Artificial Intelligence
+  university: Jiangxi University of Finance and Economics
+  location: Nanchang, Jiangxi, China
+  email: zhanwenxun0921@outlook.com
+  github: https://github.com/zhanwenxun
+  linkedin: https://linkedin.com/in/wenxun-zhan
+  scholar: https://scholar.google.com/citations?user=6Iir_GYAAAAJ
+  orcid: https://orcid.org/0009-0004-3398-5018
+  avatar: /images/wenxun-zhan.jpg
+  university_logo: /images/logo/JUFE.png
+  cv: /assets/cv/Wenxun_Zhan_CV_Public.pdf
 
-# https://search.google.com/search-console/ownership
-google_verify: "SkiyuGpJOKT74vv5GmXLvYXXDkXy4v8VWPtbelYz3Hs"
-
-# Links to include in top navigation
 links:
   - title: About Me
     url: /
@@ -33,13 +31,21 @@ links:
   - title: Beyond Research
     url: /hobbies/
 
-# http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-timezone: China/Beijing
+# Set an approved social preview image here when available.
+og_image:
+timezone: Asia/Shanghai
 future: true
 highlighter: rouge
-
-# https://github.com/mojombo/jekyll/wiki/Permalinks
 permalink: /:categories/:title
+
+exclude:
+  - README.md
+  - Personal_Website_Update.md
+  - "Wenxun_Zhan CV.pdf"
+  - images/travel
+  - images/头像.jpg
+
+travel_map_preview: false
 
 kramdown:
   auto_ids: true

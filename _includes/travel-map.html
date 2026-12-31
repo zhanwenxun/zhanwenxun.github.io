@@ -1,0 +1,30 @@
+{% assign travel = site.data.travel %}
+{% assign map = travel.map %}
+{% assign preview_map = site.static_files | where: "path", map.data | first %}
+{% if site.travel_map_preview and jekyll.environment == 'development' and preview_map %}
+<figure class="travel-map" data-travel-map data-geojson="{{ map.data | relative_url }}" hidden>
+  <div class="travel-map__graphic" role="img" aria-label="Map of {{ travel.visited | size }} visited provincial-level regions across China"></div>
+  <div class="travel-legend" aria-label="Travel map legend">
+    <span><i class="travel-swatch travel-swatch--visited" aria-hidden="true"></i>Visited</span>
+    <span><i class="travel-swatch" aria-hidden="true"></i>Not yet visited</span>
+  </div>
+  <div class="travel-map__controls">
+    <label for="travel-region">Explore a region</label>
+    <select id="travel-region">
+      <option value="">Select a region</option>
+    </select>
+    <span class="travel-map__status" role="status"></span>
+  </div>
+</figure>
+<script type="application/json" id="travel-region-names">{{ site.data.travel_regions | jsonify }}</script>
+<script defer src="{{ '/assets/js/vendor/echarts/echarts-map-6.1.0.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/travel-map.js' | relative_url }}"></script>
+{% endif %}
+
+<p class="travel-summary"><strong>{{ travel.visited | size }} provincial-level regions visited</strong></p>
+<ul class="travel-regions" aria-label="Visited provincial-level regions">
+  {% assign regions = travel.visited | sort: "name" %}
+  {% for region in regions %}
+  <li data-visited-code="{{ region.code | escape }}">{{ region.name | escape }}</li>
+  {% endfor %}
+</ul>

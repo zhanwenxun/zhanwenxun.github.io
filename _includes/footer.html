@@ -1,6 +1,9 @@
-<h6>&copy; {{ site.time | date: '%Y' }} {{ site.owner.name }}.
-  Published with <a href="https://pages.github.com/" rel="nofollow">GitHub Pages</a>,
-  powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a>,
-  based on the <a href="https://mademistakes.com/" rel="nofollow">Minimal Mistakes</a> theme.
-  Source code for this website can be found <a href="https://github.com/LarrySimingDeng/larrysimingdeng.github.io" rel="nofollow">here</a>.
-</h6>
+{% assign copyright_time = site.time %}
+{% assign build_offset = site.time | date: '%z' %}
+{% comment %}Jekyll 4.2 can use UTC for Asia/Shanghai on Windows.{% endcomment %}
+{% if site.timezone == 'Asia/Shanghai' and build_offset == '+0000' %}
+  {% assign copyright_time = site.time | date: '%s' | plus: 28800 %}
+{% endif %}
+<p class="site-credit">
+  &copy; {{ copyright_time | date: '%Y' }} {{ site.title | escape }}.
+</p>

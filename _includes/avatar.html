@@ -1,0 +1,6 @@
+{% assign avatar_file = site.static_files | where: "path", site.owner.avatar | first %}
+{% if avatar_file %}
+<img class="profile-avatar {{ include.class }}" src="{{ site.owner.avatar | relative_url }}" alt="{{ site.title | escape }}" width="{{ include.size }}" height="{{ include.size }}">
+{% else %}
+<span class="profile-avatar profile-avatar--initials {{ include.class }}" aria-hidden="true">{{ site.owner.initials | escape }}</span>
+{% endif %}

@@ -9,4 +9,10 @@ gem "jekyll-gist"
 gem "jekyll-feed"
 
 # Platform dependencies
-gem "webrick", "~> 1.7"
+gem "webrick"
+gem "tzinfo", "~> 2.0", platforms: [:windows]
+gem "tzinfo-data", platforms: [:windows]
+
+# Jekyll and Liquid need these gems explicitly on Ruby 3.4.
+gem "bigdecimal"
+gem "csv"
