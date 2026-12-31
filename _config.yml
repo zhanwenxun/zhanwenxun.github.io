@@ -45,8 +45,6 @@ exclude:
   - images/travel
   - images/头像.jpg
 
-travel_map_preview: false
-
 kramdown:
   auto_ids: true
   footnote_nr: 1

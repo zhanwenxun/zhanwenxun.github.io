@@ -1,5 +1,2 @@
-# Explicit local-only preview of the map dataset.
-travel_map_preview: true
+# Separate destination for the local map preview server.
 destination: .bundle/travel-preview-site
-include:
-  - _preview

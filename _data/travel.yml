@@ -21,7 +21,7 @@ visited:
   - { code: "810000", name: Hong Kong }
 
 map:
-  data: /_preview/maps/tianditu-china-provinces.geojson
+  data: /assets/maps/tianditu-china-provinces.geojson
   source_url: https://geojson.cn/data/atlas/tiandi
   attribution: Tianditu boundary data via GeoJSON.cn (v1.0.0)
 

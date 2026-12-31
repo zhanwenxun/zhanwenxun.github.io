@@ -1,7 +1,7 @@
 {% assign travel = site.data.travel %}
 {% assign map = travel.map %}
-{% assign preview_map = site.static_files | where: "path", map.data | first %}
-{% if site.travel_map_preview and jekyll.environment == 'development' and preview_map %}
+{% assign map_file = site.static_files | where: "path", map.data | first %}
+{% if map_file %}
 <figure class="travel-map" data-travel-map data-geojson="{{ map.data | relative_url }}" hidden>
   <div class="travel-map__graphic" role="img" aria-label="Map of {{ travel.visited | size }} visited provincial-level regions across China"></div>
   <div class="travel-legend" aria-label="Travel map legend">

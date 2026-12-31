@@ -31,17 +31,17 @@ Open [http://localhost:4000/](http://localhost:4000/).
 
 ## Travel map
 
-Use the explicit local config to preview the ECharts map:
+The ECharts map is available on the [live Beyond Research page](https://zhanwenxun.github.io/hobbies/). To preview it in a separate local server:
 
 ```sh
 bundle exec jekyll serve --config "_config.yml,_config.local.yml" --port 4002
 ```
 
-Open [Beyond Research](http://localhost:4002/hobbies/). The visited codes are in `_data/travel.yml` and the English names are in `_data/travel_regions.yml`. The preview reads `_preview/maps/tianditu-china-provinces.geojson`. This local-only file was converted from the upstream [Tianditu v1.0.0 national TopoJSON](https://geojson.cn/api/data/atlas/tiandi/100000.topo.json) without dropping features or simplifying their boundaries. It contains 34 provincial-level regions and 8 line features. The preview viewport focuses on the provincial overview. The local GeoJSON retains the full extent. The page and map use static files and run without a map API key or service.
+Open [Beyond Research locally](http://localhost:4002/hobbies/). Edit the visited codes in `_data/travel.yml` or the English labels in `_data/travel_regions.yml`. The map loads `assets/maps/tianditu-china-provinces.geojson` from the same site. The map and its data are static files. The list of visited regions remains available if the map fails to load.
 
-The [GeoJSON.cn data page](https://geojson.cn/data/atlas/tiandi) offers free access to the national and provincial data. Its [site notice](https://geojson.cn/about) limits the collected data to learning and research. The [separately described original data package](https://geojson.cn/data/file/Tiandi_China) lists GS(2024) 0650, which has not been verified as an approval for this ECharts rendering. The [national standard map service](https://bzdt.ch.mnr.gov.cn/) requires the approval number for direct use and review before public use of an edited map. Obtain permission to republish the selected dataset and clear applicable review for the rendered, colored map before enabling it publicly. The default build shows the English list and excludes the geometry.
+The geometry is from Tianditu via [GeoJSON.cn](https://geojson.cn/data/atlas/tiandi). It was converted from the [v1.0.0 national TopoJSON](https://geojson.cn/api/data/atlas/tiandi/100000.topo.json) with all 34 provincial-level regions and 8 line features. The viewport focuses on the provincial overview. The GeoJSON retains the original geometry and source metadata. Check source terms and applicable map-display requirements before substituting data or changing the view. [GeoJSON.cn usage notice](https://geojson.cn/about) · [National standard map service](https://bzdt.ch.mnr.gov.cn/)
 
-The local map bundle uses Apache ECharts 6.1.0 with MapChart, TooltipComponent and SVGRenderer. Its notices are in `assets/js/vendor/echarts/`.
+The map bundle uses Apache ECharts 6.1.0 with MapChart, TooltipComponent and SVGRenderer. Its notices are in `assets/js/vendor/echarts/`.
 
 ## License and credits
 
