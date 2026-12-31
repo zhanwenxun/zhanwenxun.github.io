@@ -13,10 +13,11 @@ description: The provincial-level regions Wenxun Zhan has visited across China, 
   {% include travel-map.html %}
 </section>
 
-{% assign photos = site.data.gallery | where_exp: "photo", "photo.image and photo.alt" %}
+{% assign photos = site.data.gallery %}
 {% if photos.size > 0 %}
 {% capture gallery %}
 {% for photo in photos %}
+  {% unless photo.image and photo.alt %}{% continue %}{% endunless %}
   {% assign photo_file = site.static_files | where: "path", photo.image | first %}
   {% if photo_file %}
   {% assign thumbnail = site.static_files | where: "path", photo.thumbnail | first %}
